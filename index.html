@@ -1,0 +1,109 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>대본 패널 화면 설명서</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="코코포 대본 패널이라는 크롬 확장 프로그램의 사용 설명서입니다. 설치, 캐릭터 연결, 대본 붙여넣기, 화자 지정, 진행, 보관함, 노션 연결을 번호가 붙은 실제 화면 캡처로 따라 하는 페이지입니다. 라이트 모드와 다크 모드를 고를 수 있는 짙은 붉은색의 매뉴얼, 가이드, 튜토리얼입니다.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17181b);--ink:light-dark(#1b1b1e,#f0eff1);--sub:light-dark(#5a5960,#b3b1b8);--red:#6c0707;--link:light-dark(#6c0707,#f0a6a3);--tint:light-dark(#f9eeee,#241d1e);--line:light-dark(#dcd9de,#3a3a40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* 읽는 사람이 직접 고른 화면 모드가 우선한다 */
+:root[data-mode=light]{color-scheme:light}:root[data-mode=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+.w{max-width:1160px;margin:auto;padding-inline:clamp(16px,4vw,40px)}
+h1,h2,h3,p,ol,ul{margin:0}h1,h2,h3{font-weight:800;line-height:1.2;text-wrap:balance}
+h2{font-size:clamp(26px,3.6vw,36px)}h3{font-size:19px;margin-bottom:6px}img{display:block;max-width:100%}
+kbd{display:inline-flex;margin-inline:.1em;align-items:center;justify-content:center;vertical-align:middle;position:relative;top:-.08em;height:1.65em;padding:0 .5em;font:600 .88em/1 "Pretendard Variable",Pretendard,sans-serif;border:1px solid currentColor;border-radius:5px;white-space:nowrap}code{font-size:.92em;background:var(--tint);padding:2px 5px;border-radius:4px}
+a{color:var(--link)}:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style><script>try{const m=localStorage.getItem('guide-mode');if(m==='light'||m==='dark')document.documentElement.dataset.mode=m}catch{}</script></head><body>
+<style>
+.hero{background:var(--red);color:#fff;padding-block:clamp(16px,4vw,40px) 0;overflow:hidden}.hero .w>div:first-child{padding-bottom:clamp(16px,4vw,40px)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px)}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.1;margin-bottom:18px}.hero p{font-size:18px;margin-bottom:14px;max-width:34em}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end;height:100%}
+.duo figure{margin:0}.duo figcaption{font-weight:600;font-size:15px;margin-bottom:8px}
+.duo img{width:100%;height:clamp(300px,38vw,460px);object-fit:cover;object-position:top;border-radius:8px 8px 0 0}.duo .pl img{object-position:bottom}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}nav .w{display:flex;gap:16px;align-items:center}.toc{display:flex;gap:4px;overflow-x:auto;flex:1}
+.mode{flex:none;display:flex;border:1px solid var(--line);border-radius:8px;padding:3px}.mode button{font:600 14px/1 "Pretendard Variable",Pretendard,sans-serif;min-height:36px;padding:0 11px;border:0;border-radius:5px;background:none;color:var(--sub);cursor:pointer}.mode button[aria-pressed=true]{background:var(--red);color:#fff}
+nav a{flex:none;padding:13px 10px;color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}nav a:hover{color:var(--link)}
+@media(max-width:800px){.hero .w{grid-template-columns:1fr}.duo img{height:300px}}
+</style>
+<header class="hero"><div class="w"><div><h1>코코포 대본 패널 사용법</h1>
+<p>미리 준비한 대본을 <kbd>Alt+Enter</kbd> 한 번에 한 줄씩 코코포 채팅으로 보냅니다. 화자는 줄마다 자동으로 바뀝니다.</p>
+<p>윈도우와 맥의 크롬 브라우저에서 사용합니다. 맥에서는 Alt 대신 <kbd>Option(⌥)</kbd>을 누릅니다.</p><p>버전 0.12.1 기준이며, 바이브 코딩을 이용하여 개인이 만든 비공식 도구입니다.</p></div>
+<div class="duo"><figure class="pl"><figcaption>패널에서 누르면</figcaption><img src="img/play.webp" alt="진행 화면의 대본 패널과 노란색 다음 줄 출력 버튼"></figure><figure><figcaption>코코포 채팅에 출력됩니다</figcaption><img src="img/cc_chat.webp" alt="코코포 룸 채팅에 나레이션, 리브, 하나의 대사가 차례로 표시된 화면"></figure></div></div></header>
+<nav aria-label="목차"><div class="w"><div class="toc"><a href="#install">설치</a><a href="#cast">캐릭터</a><a href="#script">대본</a><a href="#assign">화자 지정</a><a href="#play">진행</a><a href="#more">편의 기능</a><a href="#keep">보관</a><a href="#keys">단축키</a><a href="#help">문제 해결</a></div><div class="mode" role="group" aria-label="화면 모드"><button type="button" id="mode-light" data-m="light">라이트</button><button type="button" id="mode-dark" data-m="dark">다크</button></div></div></nav>
+<style>
+section{padding-block:clamp(40px,6vw,76px)}section.t{background:var(--tint)}section.t code{background:var(--bg)}
+.lead{color:var(--sub);margin:10px 0 24px;max-width:42em}
+.s{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:clamp(20px,4vw,52px);align-items:start}.s.flip{grid-template-columns:minmax(0,380px) minmax(0,1fr)}
+.s.flip .sh{order:-1}.col{display:grid;gap:clamp(28px,4vw,48px)}
+.sh{position:relative;border-radius:8px;box-shadow:0 0 0 1px var(--line)}.sh img{width:100%;border-radius:8px}
+/* 번호 원: 숫자까지 한 그림이라 글꼴이나 화면 배율이 달라도 가운데가 어긋나지 않는다. 색을 바꿀 때는 fill 값도 함께 바꾼다 */
+.sh i,ol.n li::before{position:absolute;width:28px;height:28px;border-radius:50%;background:center/100% 100% no-repeat}
+.sh i{translate:-50% -50%;font-size:0;box-shadow:0 0 0 3px #fff}
+.sh i:nth-of-type(1),ol.n li:nth-child(1)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='14' fill='%236c0707'/%3E%3Cpath fill='%23fff' d='M15.56 8.52H13.41L10.7 10.25V12.26L13.21 10.69H13.28V19.48H15.56Z'/%3E%3C/svg%3E")}
+.sh i:nth-of-type(2),ol.n li:nth-child(2)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='14' fill='%236c0707'/%3E%3Cpath fill='%23fff' d='M10.05 19.56H17.89V17.68H13.21V17.62L14.88 16C17.13 13.95 17.74 12.93 17.74 11.68C17.74 9.78 16.18 8.44 13.83 8.44C11.52 8.44 9.93 9.81 9.94 11.96H12.11C12.11 10.91 12.77 10.26 13.8 10.26C14.8 10.26 15.54 10.87 15.54 11.84C15.54 12.7 15 13.3 13.97 14.29L10.03 17.91Z'/%3E%3C/svg%3E")}
+.sh i:nth-of-type(3),ol.n li:nth-child(3)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='14' fill='%236c0707'/%3E%3Cpath fill='%23fff' d='M13.71 19.63C16.18 19.63 17.97 18.28 17.95 16.41C17.97 15.04 17.07 14.06 15.47 13.86V13.77C16.7 13.56 17.56 12.68 17.54 11.46C17.56 9.72 16.03 8.37 13.74 8.37C11.5 8.37 9.79 9.67 9.76 11.56H11.94C11.97 10.73 12.78 10.19 13.74 10.19C14.71 10.19 15.35 10.76 15.35 11.59C15.35 12.46 14.59 13.05 13.52 13.05H12.5V14.73H13.52C14.8 14.73 15.61 15.36 15.59 16.26C15.61 17.13 14.82 17.75 13.73 17.75C12.67 17.75 11.88 17.21 11.84 16.39H9.54C9.58 18.3 11.31 19.63 13.71 19.63Z'/%3E%3C/svg%3E")}
+.sh i:nth-of-type(4),ol.n li:nth-child(4)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='14' fill='%236c0707'/%3E%3Cpath fill='%23fff' d='M9.36 17.54H14.68V19.48H16.85V17.54H18.24V15.71H16.85V8.52H13.99L9.36 15.74ZM11.66 15.71V15.62L14.61 11.02H14.71V15.71Z'/%3E%3C/svg%3E")}
+ol.n{list-style:none;padding:0;display:grid;gap:16px}ol.n li{position:relative;padding-left:42px}
+ol.n li::before{content:"";left:0;top:0}
+.warn{border-top:2px solid var(--link);padding-top:12px;margin-top:22px}.pan{overflow-x:auto;padding:14px;margin:-14px}
+@media(max-width:800px){.s,.s.flip{grid-template-columns:1fr}.s.flip .sh,.s.flip .pan{order:0}.pan .sh{width:680px}}
+</style>
+<main>
+<section id="install"><div class="w"><h2>설치는 한 번만 하면 됩니다</h2><p class="lead">받은 zip 파일의 압축을 먼저 풉니다. 크롬 주소창에 <code>chrome://extensions</code>를 입력하면 아래 화면이 열립니다.</p>
+<div class="col"><div class="pan"><div class="sh"><img src="img/d_ext.webp" alt="크롬 확장 프로그램 화면. 개발자 모드가 켜져 있고 코코포 대본 패널 0.12.1이 설치되어 있음"><i style="left:88.5%;top:6.5%">1</i><i style="left:18.5%;top:18%">2</i><i style="left:49%;top:93%">3</i></div></div>
+<div><ol class="n"><li>오른쪽 위의 <b>개발자 모드</b>를 켭니다.</li><li><b>압축해제된 확장 프로그램 로드</b>를 누르고, <code>manifest.json</code>이 바로 들어 있는 안쪽 <code>coco-script</code> 폴더를 선택합니다.</li><li>새 버전을 받으면 같은 폴더에 파일을 덮어쓴 뒤 이 <b>새로고침</b> 버튼을 누르고, 코코포 화면도 새로고침합니다.</li></ol>
+<p class="warn"><b>삭제 버튼은 누르지 않습니다.</b> 확장 프로그램을 삭제하면 저장한 대본도 함께 지워집니다. 설치한 폴더도 옮기거나 지우지 않습니다.</p></div></div></div></section>
+
+<section id="cast" class="t"><div class="w"><h2>코코포 캐릭터를 연결합니다</h2><p class="lead">대사와 지문의 이름 색을 다르게 쓰려면 코코포에 캐릭터를 따로 만들어 둡니다. 예: 리브, 리브 지문.</p>
+<div class="col"><div class="s"><div class="sh"><img src="img/cc_chars.webp" alt="코코포의 캐릭터 선택 목록에 세 캐릭터가 표시된 화면"></div><div><h3>코코포에서 먼저 확인합니다</h3><p>채팅창의 캐릭터 아이콘을 눌렀을 때 목록에 나오는 내 캐릭터만 사용할 수 있습니다.</p></div></div>
+<div class="s flip"><div><h3>패널로 읽어옵니다</h3><p style="margin-bottom:16px">룸에 들어가면 왼쪽에 대본 패널이 나타납니다.</p><ol class="n"><li><b>이 방 캐릭터 읽어오기</b>를 누릅니다.</li></ol></div><div class="sh" style="max-width:430px"><img src="img/d_start.webp" alt="처음 열린 대본 패널"><i style="left:0;top:37%">1</i></div></div>
+<div class="s flip"><ol class="n"><li><b>대본 표기</b>입니다. 대본에 적을 짧은 이름으로 바꿀 수 있습니다. 지문용 캐릭터는 <code>리브*</code>처럼 별표를 붙입니다.</li><li>실제로 말할 <b>코코포 캐릭터</b>입니다.</li><li>출력할 <b>채팅 탭</b>입니다. 그대로 두면 현재 탭으로 나갑니다.</li></ol><div class="sh" style="max-width:430px"><img src="img/d_spk.webp" alt="화자 다섯 명이 캐릭터와 연결된 화자 칸"><i style="left:28%;top:24.5%">1</i><i style="left:46%;top:24.5%">2</i><i style="left:70%;top:24.5%">3</i></div></div></div>
+<p class="warn">맨 위 화자가 기본 화자입니다. 표기가 없는 줄은 모두 이 화자로 들어가므로 나레이션을 맨 위에 둡니다.</p></div></section>
+
+<section id="script"><div class="w"><h2>대본을 붙여넣거나 파일로 넣습니다</h2><p class="lead">표기 없이 붙여넣고 나중에 화자를 지정해도 됩니다.</p>
+<div class="s flip"><ol class="n"><li><b>파일 넣기</b>로 docx, hwp, hwpx, pdf, txt를 읽습니다. 파일을 패널에 끌어다 놓아도 됩니다. 구글 문서는 링크를 붙여넣으면 docx로 받는 버튼이 나옵니다.</li><li>읽은 내용을 여기서 확인하고 고칩니다.</li><li><b>불러오기</b>를 누르면 줄 단위로 나뉘고 전체화면이 열립니다.</li></ol><div class="sh" style="max-width:430px"><img src="img/d_paste.webp" alt="대본 붙여넣기 칸"><i style="left:0;top:38%">1</i><i style="left:95%;top:47%">2</i><i style="left:65%;top:96%">3</i></div></div>
+<style>.mk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:0 36px;margin-top:40px}.mk div{border-top:1px solid var(--line);padding:12px 0}.mk code{display:inline-block;font-weight:600;margin-bottom:4px}.mk p{font-size:16px}</style>
+<h3 style="margin-top:44px">미리 적어 두면 편한 표기</h3><div class="mk" style="margin-top:12px"><div><code>{{리브}} 대사</code><p>리브가 말합니다.</p></div><div><code>{{리브*}} 지문</code><p>리브의 지문 캐릭터로 나갑니다.</p></div><div><code>{{*}} 지문</code><p>바로 앞 인물의 지문입니다.</p></div><div><code># 1장. 제목</code><p>장면 제목입니다. 채팅에 나가지 않습니다.</p></div><div><code>--- 듣기 판정</code><p>이 자리에서 멈춥니다.</p></div><div><code>// 메모</code><p>GM 지시문입니다. 채팅에 나가지 않습니다.</p></div></div>
+<p>원문의 <code>[대괄호]</code>는 화자로 인식하지 않고 본문 그대로 출력합니다.</p></div></section>
+
+<section id="assign" class="t"><div class="w"><h2>줄을 고르고 캐릭터를 누릅니다</h2><p class="lead">준비 화면에서 화자를 지정하고 문장을 고칩니다.</p>
+<div class="col"><div class="pan"><div class="sh"><img src="img/assign.webp" alt="전체화면 편집 화면에서 두 줄을 선택한 모습"><i style="left:71%;top:17.5%">1</i><i style="left:15%;top:30.5%">2</i><i style="left:43.5%;top:97%">3</i></div></div>
+<ol class="n"><li>줄을 클릭합니다. <kbd>Shift</kbd>를 누른 채 다른 줄을 클릭하면 사이의 줄이 모두 선택됩니다.</li><li>왼쪽 캐릭터를 누르면 고른 줄의 화자가 됩니다. <kbd>Alt+1</kbd>~<kbd>Alt+9</kbd>로도 지정합니다. 캐릭터를 끌면 순서가 바뀝니다.</li><li>고른 줄을 GM 지시문으로 바꾸거나, 북마크하거나, 삭제합니다.</li></ol>
+<p>문장을 고치려면 줄을 <b>더블클릭</b>합니다. 고친 뒤 <kbd>Ctrl+Enter</kbd>를 누르면 저장됩니다. 맥에서는 <kbd>Command+Enter</kbd>입니다.</p></div></div></section>
+
+<section id="play"><div class="w"><h2><kbd style="border-width:2px;margin:0 .15em 0 0;font-weight:700">Alt+Enter</kbd>로 진행합니다</h2><p class="lead">위쪽의 <b>진행</b>을 누르면 작은 패널로 바뀝니다.</p>
+<div class="s flip"><div><ol class="n"><li><b>다음에 출력할 줄</b>입니다. 이미 나간 줄은 흐려집니다.</li><li><b>다음 줄 출력</b>을 누르거나 <kbd>Alt+Enter</kbd>를 누릅니다. 화자가 바뀐 것을 확인한 뒤에 전송합니다.</li><li>애드리브가 필요하면 캐릭터를 누릅니다. 코코포 화자가 바뀌고 채팅창에 바로 입력할 수 있습니다.</li><li>북마크나 장면을 골라 그 위치로 이동합니다.</li></ol><p class="warn">정지 표시에서는 출력이 멈춥니다. 판정을 마친 뒤 <kbd>Alt+Enter</kbd>를 누르면 정지가 풀리고, 한 번 더 누르면 다음 줄이 나갑니다.</p></div>
+<div class="sh" style="max-width:430px"><img src="img/play.webp" alt="진행 화면. 듣기 판정에서 멈춘 상태"><i style="left:94%;top:38.5%">1</i><i style="left:17%;top:93%">2</i><i style="left:99%;top:87%">3</i><i style="left:87%;top:80%">4</i></div></div></div></section>
+
+<section id="more" class="t"><div class="w"><h2>준비 시간을 줄이는 기능입니다</h2><div class="col" style="margin-top:28px">
+<div class="s"><div class="pan"><div class="sh"><img src="img/d_ho.webp" alt="HO 이름 칸에 유나, 도현, 서율을 입력한 화면"><i style="left:64.5%;top:29%">1</i><i style="left:62%;top:16%">2</i></div></div><div><h3>HO 이름 한꺼번에 바꾸기</h3><ol class="n"><li>HO1~HO4에 이름을 적습니다.</li><li>본문의 HO1이 이름으로 바뀌고 은/는, 이/가도 받침에 맞춰집니다. 원문은 그대로 남습니다.</li></ol></div></div>
+<div class="s"><div class="pan"><div class="sh"><img src="img/d_gm.webp" alt="한 줄이 GM 지시문으로 표시된 편집 화면"><i style="left:62%;top:49%">1</i></div></div><div><h3>GM 지시문</h3><ol class="n"><li>줄을 고르고 <kbd>Alt+0</kbd>을 누르면 나만 보는 줄이 됩니다. 진행 화면에는 보이지만 채팅에는 나가지 않습니다. 다시 누르면 출력 줄로 돌아옵니다.</li></ol></div></div>
+<div class="s"><div class="sh"><img src="img/d_stand.webp" alt="@를 입력해 스탠딩 목록과 미리보기가 열린 화면"><i style="left:34%;top:38%">1</i><i style="left:73.5%;top:38%">2</i></div><div><h3>스탠딩 고르기</h3><ol class="n"><li>문장 끝에 <kbd>@</kbd>를 입력하면 그 캐릭터의 스탠딩 목록이 나옵니다.</li><li>마우스를 올리면 그림이 미리 보입니다. 사진 속 그림은 예시입니다.</li></ol><p style="margin-top:14px">코코포 채팅창에 직접 입력할 때도 똑같이 쓸 수 있습니다.</p></div></div>
+<div class="s"><div class="pan"><div class="sh"><img src="img/d_mark.webp" alt="북마크와 장면 목록이 열린 편집 화면"><i style="left:41%;top:50%">1</i><i style="left:65%;top:60%">2</i></div></div><div><h3>북마크와 장면</h3><ol class="n"><li>줄을 고르고 <kbd>Alt+B</kbd>를 누르면 별표가 붙습니다.</li><li>목록에서 누르면 그 줄로 이동합니다. 장면 제목도 함께 나옵니다.</li></ol><p style="margin-top:14px">방을 다시 열면 지난번에 보던 곳부터 보입니다.</p></div></div></div></div></section>
+
+<section id="keep"><div class="w"><h2>대본을 보관하고 노션과 연결합니다</h2><p class="lead">진행 중인 대본은 방마다 자동으로 저장됩니다.</p>
+<style>.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,52px)}.two .sh{margin-bottom:18px}.two ul,.two ol{padding-left:1.2em;display:grid;gap:8px}@media(max-width:700px){.two{grid-template-columns:1fr}}</style>
+<div class="two"><div><div class="sh"><img src="img/d_lib.webp" alt="보관함에 폐쇄된 온실 대본을 저장한 화면"></div><h3>보관함</h3><ul><li>이름을 적고 <b>저장</b>을 누르면 다른 방에서도 열 수 있습니다.</li><li><b>파일로 내보내기</b>로 백업합니다. 다른 컴퓨터에서는 <b>파일 가져오기</b>로 엽니다.</li></ul></div>
+<div><div class="sh"><img src="img/d_notion.webp" alt="노션 열쇠를 입력하는 노션 연결 칸"></div><h3>노션 연결 (선택)</h3><ol><li><b>노션 연결 만들러 가기</b>에서 콘텐츠 읽기 권한이 있는 연결을 만듭니다.</li><li>노션의 대본 페이지에 그 연결을 추가합니다.</li><li>열쇠를 저장하고 페이지 링크를 넣은 뒤 <b>가져오기</b>, <b>불러오기</b>를 차례로 누릅니다.</li><li>노션에서 고친 뒤에는 <b>노션에서 다시 가져오기</b>로 바뀐 줄만 반영합니다.</li></ol></div></div>
+<p class="warn"><b>노션 열쇠는 비밀번호와 같습니다.</b> 다른 사람에게 보내지 않고, 화면을 캡처할 때도 가립니다.</p></div></section>
+
+<section id="keys" style="background:var(--red);color:#fff"><div class="w"><h2>단축키</h2><p style="margin-top:14px">맥에서는 Alt를 <kbd>Option(⌥)</kbd>으로, Ctrl을 <kbd>Command(⌘)</kbd>로 바꿔 누릅니다.</p>
+<style>dl{margin:24px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:0 40px}dl div{display:flex;gap:16px;border-top:1px solid #ffffff59;padding:11px 0;align-items:baseline}dt{flex:0 0 122px}dd{margin:0}</style>
+<dl><div><dt><kbd>Alt+Enter</kbd></dt><dd>다음 줄 출력</dd></div><div><dt><kbd>Alt+↓</kbd></dt><dd>출력하지 않고 건너뛰기</dd></div><div><dt><kbd>Alt+↑</kbd></dt><dd>이전 줄로 이동</dd></div><div><dt><kbd>Alt+1~9</kbd></dt><dd>준비: 화자 지정 / 진행: 직접 입력할 화자로 변경</dd></div><div><dt><kbd>Alt+0</kbd></dt><dd>GM 지시문 설정, 해제</dd></div><div><dt><kbd>Alt+B</kbd></dt><dd>북마크 설정, 해제</dd></div><div><dt><kbd>Ctrl+Enter</kbd></dt><dd>고친 문장 저장</dd></div></dl></div></section>
+
+<section id="help"><div class="w"><h2>잘 안 될 때 확인해보세요</h2>
+<style>.q{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 44px}</style>
+<div class="q"><div><h3>설치할 때 매니페스트 오류가 나요</h3><p>바깥 폴더를 고른 경우입니다. <code>manifest.json</code>이 바로 보이는 안쪽 폴더를 선택합니다.</p></div><div><h3>패널이 안 보여요</h3><p>코코포 룸 안에서만 나타납니다. 룸을 새로고침하고 확장 프로그램이 켜져 있는지 확인합니다.</p></div><div><h3>캐릭터가 목록에 없어요</h3><p>코코포의 캐릭터 선택 목록에 있는지 확인한 뒤 다시 읽어옵니다.</p></div><div><h3>다른 방의 캐릭터가 섞여 있어요</h3><p>화자 칸에서 <b>없는 캐릭터 정리</b>를 누릅니다.</p></div><div><h3>PDF에서 글자를 못 읽어요</h3><p>스캔한 그림으로 된 PDF는 읽을 수 없습니다. 글자가 들어 있는 파일을 사용합니다.</p></div><div><h3>내 크롬에서 쓸 수 있나요?</h3><p>크롬 버전이 111 이상이면 됩니다. 2023년 3월 이후의 버전이므로 크롬을 업데이트해 왔다면 대부분 해당합니다. 주소창에 <code>chrome://version</code>을 입력하면 맨 윗줄에 버전이 나옵니다.</p></div><div><h3>맥에서도 쓸 수 있나요?</h3><p>맥에 크롬을 설치해 사용합니다. 사파리에서는 작동하지 않습니다.</p></div><div><h3>휴대폰에서도 쓸 수 있나요?</h3><p>지금은 컴퓨터용입니다. 휴대폰에서는 화면이 잘려 불편하고, 설치도 확인되지 않았습니다.</p></div></div></div></section>
+</main>
+<script>{
+const root=document.documentElement,sys=matchMedia('(prefers-color-scheme:dark)'),btns=[...document.querySelectorAll('.mode button')];
+// 고른 적이 없으면 앱이나 기기의 설정을 따른다
+const draw=()=>{const now=root.dataset.mode||root.dataset.theme||(sys.matches?'dark':'light');btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===now))};
+btns.forEach(b=>b.addEventListener('click',()=>{root.dataset.mode=b.dataset.m;try{localStorage.setItem('guide-mode',b.dataset.m)}catch{}draw()}));
+sys.addEventListener('change',draw);new MutationObserver(draw).observe(root,{attributes:true,attributeFilter:['data-theme']});draw();
+}</script>
+</body></html>
