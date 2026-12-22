@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>대본 패널 화면 설명서</title>
+<!DOCTYPE html><html class="rn pg" lang="ko"><head><meta charset="utf-8"><title>대본 패널 화면 설명서</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="코코포 대본 패널이라는 크롬 확장 프로그램의 사용 설명서입니다. 설치, 캐릭터 연결, 대본 붙여넣기, 화자 지정, 진행, 보관함, 노션 연결을 번호가 붙은 실제 화면 캡처로 따라 하는 페이지입니다. 라이트 모드와 다크 모드를 고를 수 있는 짙은 붉은색의 매뉴얼, 가이드, 튜토리얼입니다.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -16,7 +16,49 @@ h2{font-size:clamp(26px,3.6vw,36px)}h3{font-size:19px;margin-bottom:6px}img{disp
 kbd{display:inline-flex;margin-inline:.1em;align-items:center;justify-content:center;vertical-align:middle;position:relative;top:-.08em;height:1.65em;padding:0 .5em;font:600 .88em/1 "Pretendard Variable",Pretendard,sans-serif;border:1px solid currentColor;border-radius:5px;white-space:nowrap}code{font-family:Consolas,Menlo,"Pretendard Variable",Pretendard,monospace;font-size:.92em;background:var(--tint);padding:2px 5px;border-radius:4px}
 a{color:var(--link)}:focus-visible{outline:3px solid var(--link);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style><script>try{const m=localStorage.getItem('guide-mode');if(m==='light'||m==='dark')document.documentElement.dataset.mode=m}catch{}</script></head><body>
+</style><script>try{const m=localStorage.getItem('guide-mode');if(m==='light'||m==='dark')document.documentElement.dataset.mode=m}catch{}</script><style id="rn-css">
+html.rn{--ac:#6c0707;--tk:6%;--r:14px;--sh:.5;--bw:1px;--u:4px;--sec:18;--maxw:1160px;--fs:17px;--h2:40px;--lh:1.65;--hw:800;--lift:4px;--blur:14px}
+/* 리뉴얼: html.rn 일 때만 적용. 모든 값은 컨트롤 패널의 변수에서 온다 */
+html.rn{--red:var(--ac);--link:light-dark(var(--ac),color-mix(in oklab,var(--ac) 35%,#fff));--tint:light-dark(color-mix(in oklab,var(--ac) var(--tk),#fff),color-mix(in oklab,var(--ac) var(--tk),#17181b));scroll-behavior:smooth}
+html.rn body{font-size:var(--fs);line-height:var(--lh)}
+html.rn .w{max-width:var(--maxw)}
+html.rn section{padding-block:calc(var(--u)*var(--sec))}
+html.rn h2{font-size:clamp(26px,4.2vw,var(--h2));font-weight:var(--hw);letter-spacing:-.02em}
+html.rn h1{font-weight:var(--hw);letter-spacing:-.025em}
+html.rn .lead{margin:calc(var(--u)*3) 0 calc(var(--u)*7)}
+html.rn .hero{background:radial-gradient(90% 70% at 90% 0%,color-mix(in oklab,var(--ac) 55%,#fff 20%) 0,transparent 60%),linear-gradient(160deg,var(--ac),color-mix(in oklab,var(--ac) 55%,#000))}
+html.rn .duo img{border-radius:var(--r) var(--r) 0 0;box-shadow:0 -8px 40px rgb(0 0 0/.25)}
+html.rn nav{background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(var(--blur)) saturate(1.4);-webkit-backdrop-filter:blur(var(--blur)) saturate(1.4)}
+html.rn nav .toc{gap:calc(var(--u)*1);padding-block:calc(var(--u)*2)}
+html.rn nav .toc a{padding:calc(var(--u)*2) calc(var(--u)*3.5);border-radius:999px;transition:background .2s,color .2s}
+html.rn nav .toc a.on{background:var(--tint);color:var(--link)}
+html.rn .mode,html.rn .mode button{border-radius:999px}
+html.rn .sh{border-radius:var(--r);box-shadow:0 0 0 var(--bw) var(--line),0 calc(14px*var(--sh)) calc(36px*var(--sh)) rgb(20 10 10/calc(.22*var(--sh)));transition:transform .25s,box-shadow .25s}
+html.rn .sh img{border-radius:var(--r)}
+html.rn .sh:hover{transform:translateY(calc(-1*var(--lift)))}
+html.rn .s,html.rn .col{gap:calc(var(--u)*10)}
+html.rn ol.n{gap:calc(var(--u)*4)}
+html.rn .warn{border:0;border-left:4px solid var(--link);background:var(--tint);padding:calc(var(--u)*4) calc(var(--u)*5);border-radius:0 var(--r) var(--r) 0}
+html.rn section.t .warn{background:var(--bg)}
+html.rn .mk{gap:calc(var(--u)*3)}
+html.rn .mk div{border:var(--bw) solid var(--line);border-radius:var(--r);padding:calc(var(--u)*4);background:var(--bg)}
+html.rn .q{gap:calc(var(--u)*4)}
+html.rn .q>div{border:var(--bw) solid var(--line);border-radius:var(--r);padding:calc(var(--u)*5);background:var(--tint)}
+html.rn .two>div{border:var(--bw) solid var(--line);border-radius:var(--r);padding:calc(var(--u)*5)}
+html.rn kbd{border-radius:calc(var(--r)/2.5);box-shadow:0 2px 0 currentColor}
+html.rn code{border-radius:calc(var(--r)/3)}
+html.rn #keys{background:radial-gradient(80% 120% at 0% 100%,color-mix(in oklab,var(--ac) 60%,#000) 0,transparent 70%),var(--ac)!important}
+html.rn #keys dl{gap:calc(var(--u)*3)}
+html.rn #keys dl div{border:0;background:rgb(255 255 255/.09);border-radius:var(--r);padding:calc(var(--u)*4)}
+html.rn .log article{border-top:0;border-left:2px solid var(--line);padding:calc(var(--u)*5) 0 calc(var(--u)*5) calc(var(--u)*7);position:relative}
+html.rn .log article::before{content:"";position:absolute;left:-7px;top:calc(var(--u)*5 + 8px);width:12px;height:12px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 4px var(--bg)}
+html.rn .ch span{display:inline-block;height:fit-content;padding:0 10px;line-height:26px;border-radius:999px;background:var(--tint);text-align:center}
+html.rn .log summary{border-top:0;padding-left:calc(var(--u)*7)}
+#rn-pg{position:fixed;inset:0 0 auto;height:3px;z-index:20;background:var(--ac);transform-origin:0 50%;transform:scaleX(0);display:none}
+html.rn.pg #rn-pg{display:block}
+@media (prefers-reduced-motion:reduce){html.rn{scroll-behavior:auto}}
+</style>
+</head><body>
 <style>
 .hero{background:var(--red);color:#fff;padding-block:clamp(16px,4vw,40px) 0;overflow:hidden}.hero .w>div:first-child{padding-bottom:clamp(16px,4vw,40px)}
 .hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px)}
